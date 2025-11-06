@@ -1,0 +1,74 @@
+zad.1
+
+SELECT
+    *
+FROM
+    gracze
+WHERE
+    wiek > (
+        SELECT
+            avg(wiek)
+        FROM
+            gracze
+    )
+
+zad.2
+
+SELECT
+    count(ocena)
+FROM
+    oceny
+WHERE
+    ocena = (
+        SELECT
+            min(ocena)
+        FROM
+            oceny
+    )
+
+zad.3
+
+SELECT
+    id_gry,
+    ocena AS [najwyzsza_ocena]
+FROM
+    oceny
+WHERE
+    ocena = (
+        SELECT
+            max(ocena)
+        FROM
+            oceny
+    )
+
+zad.4
+
+SELECT
+    (
+        SELECT
+            count(*)
+        FROM
+            oceny
+        WHERE
+            stan = "chce kupic"
+    ) / count(*) AS [chciane],
+    (
+        SELECT
+            count(*)
+        FROM
+            oceny
+        WHERE
+            stan = "posiada"
+    ) / count(*) AS [posiadane],
+    (
+        SELECT
+            count(*)
+        FROM
+            oceny
+        WHERE
+            stan = "sprzedal"
+    ) / count(*) AS [sprzedane]
+FROM
+    oceny;
+
+zad.5
